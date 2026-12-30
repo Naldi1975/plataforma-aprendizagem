@@ -78,10 +78,10 @@ export default function ProfessorLayout({ user, onLogout }) {
       <header style={styles.header}>
         <div style={styles.headerContent}>
           <div style={styles.logo}>
-            <div style={styles.logoIcon}>PA</div>
+            <div style={styles.logoIcon}>T</div>
             <div>
               <h1 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: '#0f172a' }}>
-                Plataforma de aprendizagem
+                Theemin
               </h1>
               <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#64748b' }}>
                 Painel do Professor - {user?.username || 'Professor'}

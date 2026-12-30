@@ -4,6 +4,62 @@ import Diagnostico from './Aluno/Diagnostico'
 import Resultado from './Aluno/Resultado'
 import { api } from '../api'
 
+const styles = {
+  container: {
+    minHeight: '100vh',
+    background: 'linear-gradient(to bottom, #f8fafc, #f1f5f9)'
+  },
+  header: {
+    background: 'white',
+    borderBottom: '1px solid #e2e8f0',
+    boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+    position: 'sticky',
+    top: 0,
+    zIndex: 50
+  },
+  headerContent: {
+    maxWidth: '1400px',
+    margin: '0 auto',
+    padding: '16px 24px',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  logo: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px'
+  },
+  logoIcon: {
+    width: '40px',
+    height: '40px',
+    background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+    borderRadius: '8px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: '14px'
+  },
+  logoutButton: {
+    padding: '8px 16px',
+    background: '#fef2f2',
+    color: '#dc2626',
+    border: 'none',
+    borderRadius: '8px',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    fontSize: '14px',
+    transition: 'background 200ms'
+  },
+  main: {
+    maxWidth: '1400px',
+    margin: '0 auto',
+    padding: '32px 24px'
+  }
+}
+
 export default function AlunoLayout({ user, onLogout }) {
   const navigate = useNavigate()
   const token = user.token || localStorage.getItem('token')
@@ -19,23 +75,27 @@ export default function AlunoLayout({ user, onLogout }) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
+    <div style={styles.container}>
       {/* Header */}
-      <header className="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-              PA
-            </div>
+      <header style={styles.header}>
+        <div style={styles.headerContent}>
+          <div style={styles.logo}>
+            <div style={styles.logoIcon}>T</div>
             <div>
-              <h1 className="font-bold text-slate-900">Plataforma de aprendizagem</h1>
-              <p className="text-xs text-slate-500">Bem-vindo, {user?.username || 'aluno'}</p>
+              <h1 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: '#0f172a' }}>
+                Theemin
+              </h1>
+              <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#64748b' }}>
+                Bem-vindo, {user?.username || 'aluno'}
+              </p>
             </div>
           </div>
 
           <button
             onClick={handleLogout}
-            className="px-4 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-semibold transition text-sm"
+            style={styles.logoutButton}
+            onMouseEnter={(e) => e.currentTarget.style.background = '#fee2e2'}
+            onMouseLeave={(e) => e.currentTarget.style.background = '#fef2f2'}
           >
             Sair
           </button>
@@ -43,7 +103,7 @@ export default function AlunoLayout({ user, onLogout }) {
       </header>
 
       {/* Main */}
-      <main className="max-w-6xl mx-auto px-6 py-8">
+      <main style={styles.main}>
         <Routes>
           <Route path="/" element={<Dashboard token={token} />} />
           <Route path="/diagnostico" element={<Diagnostico token={token} />} />

@@ -134,13 +134,13 @@ export default function Selecionar() {
       {/* Header */}
       <div style={styles.header}>
         <div style={styles.headerContent}>
-          <div style={styles.logo}>PA</div>
+          <div style={styles.logo}>T</div>
           <div>
             <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 'bold', color: '#0f172a' }}>
-              Plataforma de aprendizagem
+              Theemin
             </h1>
             <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#64748b' }}>
-              Sistema inteligente de diagnóstico
+              Aprendizado personalizado com IA
             </p>
           </div>
         </div>
@@ -200,7 +200,7 @@ export default function Selecionar() {
         </div>
 
         <div style={styles.footer}>
-          <p>Plataforma de aprendizagem personalizada com IA para escolas públicas</p>
+          <p>Theemin - Aprendizado personalizado com IA para escolas públicas</p>
         </div>
       </div>
     </div>

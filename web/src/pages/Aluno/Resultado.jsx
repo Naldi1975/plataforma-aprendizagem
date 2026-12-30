@@ -2,6 +2,196 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api } from '../../api'
 
+const styles = {
+  container: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '24px'
+  },
+  scoreCard: {
+    textAlign: 'center',
+    color: 'white',
+    borderRadius: '12px',
+    boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
+    padding: '32px 24px'
+  },
+  scoreNumber: {
+    fontSize: '48px',
+    fontWeight: 'bold',
+    marginBottom: '8px',
+    margin: '0 0 8px 0'
+  },
+  scoreLabel: {
+    fontSize: '18px',
+    marginBottom: '24px',
+    margin: '0 0 24px 0'
+  },
+  progressBarContainer: {
+    width: '100%',
+    background: 'rgba(255,255,255,0.3)',
+    borderRadius: '9999px',
+    height: '12px',
+    marginBottom: '16px'
+  },
+  progressBar: {
+    height: '12px',
+    borderRadius: '9999px'
+  },
+  percentage: {
+    fontSize: '18px',
+    fontWeight: '600'
+  },
+  celebrationBox: {
+    textAlign: 'center',
+    marginTop: '24px'
+  },
+  celebrationEmoji: {
+    fontSize: '48px',
+    marginBottom: '12px'
+  },
+  celebrationTitle: {
+    fontSize: '20px',
+    fontWeight: 'bold',
+    marginBottom: '8px',
+    margin: '0 0 8px 0'
+  },
+  celebrationText: {
+    opacity: 0.95
+  },
+  emptyStateBox: {
+    background: '#fef3c7',
+    border: '1px solid #fcd34d',
+    borderRadius: '12px',
+    padding: '32px 24px',
+    textAlign: 'center'
+  },
+  emptyStateEmoji: {
+    fontSize: '48px',
+    marginBottom: '16px'
+  },
+  emptyStateTitle: {
+    fontSize: '24px',
+    fontWeight: 'bold',
+    color: '#78350f',
+    marginBottom: '8px',
+    margin: '0 0 8px 0'
+  },
+  emptyStateText: {
+    color: '#92400e',
+    marginBottom: '24px',
+    margin: '0 0 24px 0'
+  },
+  emptyStateButton: {
+    background: '#d97706',
+    color: 'white',
+    fontWeight: 'bold',
+    padding: '8px 24px',
+    border: 'none',
+    borderRadius: '8px',
+    cursor: 'pointer',
+    fontSize: '16px',
+    transition: 'background 200ms'
+  },
+  errorBox: {
+    background: '#fee2e2',
+    border: '1px solid #fca5a5',
+    color: '#dc2626',
+    padding: '12px 16px',
+    borderRadius: '8px',
+    fontSize: '14px'
+  },
+  skillsContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px'
+  },
+  skillsTitle: {
+    fontSize: '24px',
+    fontWeight: 'bold',
+    color: '#3b82f6',
+    margin: 0
+  },
+  skillCard: {
+    background: 'white',
+    borderRadius: '12px',
+    boxShadow: '0 4px 6px rgba(0,0,0,0.07)',
+    padding: '24px',
+    borderLeft: '4px solid #f97316'
+  },
+  skillCode: {
+    fontWeight: 'bold',
+    fontSize: '18px',
+    color: '#1f2937',
+    marginBottom: '8px',
+    margin: '0 0 8px 0'
+  },
+  skillDescription: {
+    color: '#4b5563',
+    fontSize: '14px',
+    margin: 0
+  },
+  reinforcementTitle: {
+    fontWeight: '600',
+    color: '#1f2937',
+    marginTop: '16px',
+    marginBottom: '12px'
+  },
+  reinforcementLink: {
+    display: 'block',
+    padding: '12px',
+    background: '#fef3c7',
+    borderRadius: '8px',
+    border: '1px solid #fcd34d',
+    textDecoration: 'none',
+    transition: 'background 200ms',
+    marginBottom: '8px'
+  },
+  reinforcementTitle2: {
+    fontWeight: '600',
+    color: '#3b82f6',
+    marginBottom: '4px',
+    margin: '0 0 4px 0'
+  },
+  reinforcementCode: {
+    fontSize: '12px',
+    color: '#4b5563',
+    margin: 0
+  },
+  emptyReinforcement: {
+    fontSize: '12px',
+    color: '#6b7280',
+    fontStyle: 'italic'
+  },
+  buttonsContainer: {
+    display: 'flex',
+    gap: '16px',
+    marginTop: '24px'
+  },
+  button: {
+    flex: 1,
+    color: 'white',
+    fontWeight: 'bold',
+    padding: '16px 24px',
+    borderRadius: '8px',
+    border: 'none',
+    cursor: 'pointer',
+    fontSize: '16px',
+    transition: 'all 200ms'
+  },
+  primaryButton: {
+    background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)'
+  },
+  secondaryButton: {
+    background: '#d1d5db',
+    color: '#1f2937'
+  },
+  loadingText: {
+    textAlign: 'center',
+    padding: '48px 24px',
+    color: '#64748b'
+  }
+}
+
 export default function Resultado({ token }) {
   const [resultado, setResultado] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -22,18 +212,20 @@ export default function Resultado({ token }) {
     carregar()
   }, [token])
 
-  if (loading) return <div className="text-center py-12">Carregando resultados...</div>
+  if (loading) return <div style={styles.loadingText}>Carregando resultados...</div>
 
   if (resultado?.sem_respostas) {
     return (
-      <div className="space-y-6">
-        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-8 text-center">
-          <div className="text-5xl mb-4">📋</div>
-          <h2 className="text-2xl font-bold text-yellow-900 mb-2">Nenhuma resposta</h2>
-          <p className="text-yellow-800 mb-6">Você ainda não respondeu o diagnóstico.</p>
+      <div style={styles.container}>
+        <div style={styles.emptyStateBox}>
+          <div style={styles.emptyStateEmoji}>📋</div>
+          <h2 style={styles.emptyStateTitle}>Nenhuma resposta</h2>
+          <p style={styles.emptyStateText}>Você ainda não respondeu o diagnóstico.</p>
           <button
             onClick={() => navigate('/aluno/diagnostico')}
-            className="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-6 rounded-lg transition"
+            style={styles.emptyStateButton}
+            onMouseEnter={(e) => e.currentTarget.style.background = '#b45309'}
+            onMouseLeave={(e) => e.currentTarget.style.background = '#d97706'}
           >
             Responder diagnóstico
           </button>
@@ -47,63 +239,73 @@ export default function Resultado({ token }) {
   const parabenizar = acertos === total
 
   return (
-    <div className="space-y-6">
+    <div style={styles.container}>
       {/* Score */}
-      <div className={`${parabenizar ? 'bg-gradient-to-br from-green-500 to-green-600' : 'bg-gradient-to-br from-azul to-azul-escuro'} text-white rounded-xl shadow-lg p-8`}>
-        <div className="text-center">
-          <div className="text-6xl font-bold mb-2">{acertos}/{total}</div>
-          <p className="text-lg mb-6">Questões acertadas</p>
-          <div className="w-full bg-white bg-opacity-30 rounded-full h-3">
+      <div style={{
+        ...styles.scoreCard,
+        background: parabenizar
+          ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
+          : 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)'
+      }}>
+        <div>
+          <div style={styles.scoreNumber}>{acertos}/{total}</div>
+          <p style={styles.scoreLabel}>Questões acertadas</p>
+          <div style={styles.progressBarContainer}>
             <div
-              className={`h-3 rounded-full ${parabenizar ? 'bg-white' : 'bg-yellow-300'}`}
-              style={{ width: `${percentual}%` }}
+              style={{
+                ...styles.progressBar,
+                width: `${percentual}%`,
+                background: parabenizar ? 'white' : '#fbbf24'
+              }}
             ></div>
           </div>
-          <p className="mt-4 text-lg font-semibold">{percentual}%</p>
+          <p style={styles.percentage}>{percentual}%</p>
         </div>
 
         {parabenizar && (
-          <div className="text-center mt-6">
-            <div className="text-5xl mb-2">🎉</div>
-            <p className="text-xl font-bold">Parabéns!</p>
-            <p className="text-green-100">Você acertou todas as questões!</p>
+          <div style={styles.celebrationBox}>
+            <div style={styles.celebrationEmoji}>🎉</div>
+            <p style={styles.celebrationTitle}>Parabéns!</p>
+            <p style={styles.celebrationText}>Você acertou todas as questões!</p>
           </div>
         )}
       </div>
 
       {erro && (
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+        <div style={styles.errorBox}>
           {erro}
         </div>
       )}
 
       {/* Habilidades com dificuldade */}
       {blocos && blocos.length > 0 && (
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold text-azul">Habilidades para desenvolver</h2>
+        <div style={styles.skillsContainer}>
+          <h2 style={styles.skillsTitle}>Habilidades para desenvolver</h2>
 
           {blocos.map((bloco) => (
-            <div key={bloco.habilidade.id} className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-orange-500">
-              <div className="mb-4">
-                <h3 className="font-bold text-lg text-gray-800">{bloco.habilidade.codigo}</h3>
-                <p className="text-gray-600 text-sm">{bloco.habilidade.descricao}</p>
+            <div key={bloco.habilidade.id} style={styles.skillCard}>
+              <div>
+                <h3 style={styles.skillCode}>{bloco.habilidade.codigo}</h3>
+                <p style={styles.skillDescription}>{bloco.habilidade.descricao}</p>
               </div>
 
               {/* Reforços */}
               {bloco.reforcos.length > 0 && (
-                <div className="mt-4">
-                  <h4 className="font-semibold text-gray-800 mb-3">📚 Materiais de reforço:</h4>
-                  <div className="space-y-2">
+                <div>
+                  <h4 style={styles.reinforcementTitle}>📚 Materiais de reforço:</h4>
+                  <div>
                     {bloco.reforcos.map((reforco) => (
                       <a
                         key={reforco.id}
                         href={reforco.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block p-3 bg-orange-50 hover:bg-orange-100 rounded-lg border border-orange-200 transition"
+                        style={styles.reinforcementLink}
+                        onMouseEnter={(e) => e.currentTarget.style.background = '#fef08a'}
+                        onMouseLeave={(e) => e.currentTarget.style.background = '#fef3c7'}
                       >
-                        <div className="font-semibold text-azul">{reforco.titulo}</div>
-                        <div className="text-sm text-gray-600">{reforco.habilidade.codigo}</div>
+                        <div style={styles.reinforcementTitle2}>{reforco.titulo}</div>
+                        <div style={styles.reinforcementCode}>{reforco.habilidade.codigo}</div>
                       </a>
                     ))}
                   </div>
@@ -111,7 +313,7 @@ export default function Resultado({ token }) {
               )}
 
               {bloco.reforcos.length === 0 && (
-                <p className="text-sm text-gray-500 italic">Nenhum material de reforço disponível no momento.</p>
+                <p style={styles.emptyReinforcement}>Nenhum material de reforço disponível no momento.</p>
               )}
             </div>
           ))}
@@ -119,16 +321,20 @@ export default function Resultado({ token }) {
       )}
 
       {/* Botões */}
-      <div className="flex gap-4">
+      <div style={styles.buttonsContainer}>
         <button
           onClick={() => navigate('/aluno/diagnostico')}
-          className="flex-1 bg-azul hover:bg-azul-escuro text-white font-bold py-3 rounded-lg transition"
+          style={{ ...styles.button, ...styles.primaryButton }}
+          onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 10px 20px rgba(59, 130, 246, 0.3)'}
+          onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
         >
           Fazer diagnóstico novamente
         </button>
         <button
           onClick={() => navigate('/aluno')}
-          className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 rounded-lg transition"
+          style={{ ...styles.button, ...styles.secondaryButton }}
+          onMouseEnter={(e) => e.currentTarget.style.background = '#b4b8bf'}
+          onMouseLeave={(e) => e.currentTarget.style.background = '#d1d5db'}
         >
           Voltar
         </button>

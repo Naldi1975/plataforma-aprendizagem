@@ -1,4 +1,4 @@
-# Plataforma - etapa 1
+# Theemin - Plataforma de Aprendizado Personalizado com IA
 
 Instale o Python 3.12 (python.org; no Windows, marque "Add to PATH").
 Abra o terminal dentro desta pasta:

@@ -155,10 +155,10 @@ export default function Login({ onLogin }) {
       {/* Header */}
       <div style={styles.header}>
         <Link to="/" style={styles.headerLink} onMouseEnter={(e) => e.currentTarget.style.opacity = 0.8} onMouseLeave={(e) => e.currentTarget.style.opacity = 1}>
-          <div style={styles.logo}>PA</div>
+          <div style={styles.logo}>T</div>
           <div>
             <div style={{ fontSize: '14px', fontWeight: 'bold', color: '#0f172a' }}>
-              Plataforma de aprendizagem
+              Theemin
             </div>
             <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>Voltar</div>
           </div>
