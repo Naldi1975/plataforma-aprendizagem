@@ -201,6 +201,24 @@ export default function Selecionar() {
 
         <div style={styles.footer}>
           <p>Theemin - Aprendizado personalizado com IA para escolas públicas</p>
+          <button
+            onClick={() => navigate('/about')}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: '#2563eb',
+              cursor: 'pointer',
+              textDecoration: 'underline',
+              fontSize: '14px',
+              fontWeight: '600',
+              marginTop: '8px',
+              transition: 'color 200ms'
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.color = '#1d4ed8'}
+            onMouseLeave={(e) => e.currentTarget.style.color = '#2563eb'}
+          >
+            Saiba mais sobre Theemin
+          </button>
         </div>
       </div>
     </div>

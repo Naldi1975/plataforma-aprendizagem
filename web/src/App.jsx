@@ -6,6 +6,7 @@ import Login from './pages/Login'
 import ProfessorLogin from './pages/ProfessorLogin'
 import AlunoLayout from './pages/AlunoLayout'
 import ProfessorLayout from './pages/ProfessorLayout'
+import About from './pages/About'
 
 function App() {
   const [user, setUser] = useState(null)
@@ -52,6 +53,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={token ? <Navigate to={userType === 'professor' ? '/professor' : '/aluno'} /> : <Selecionar />} />
+        <Route path="/about" element={<About />} />
         <Route path="/login" element={token ? <Navigate to={userType === 'professor' ? '/professor' : '/aluno'} /> : <Login onLogin={handleLogin} />} />
         <Route path="/admin-login" element={token && userType === 'professor' ? <Navigate to="/professor" /> : <ProfessorLogin onLogin={handleProfessorLogin} />} />
         <Route path="/aluno/*" element={token && userType === 'aluno' ? <AlunoLayout user={user} onLogout={handleLogout} /> : <Navigate to="/login" />} />
