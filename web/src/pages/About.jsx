@@ -215,6 +215,28 @@ export default function About() {
           </p>
         </div>
 
+        {/* Pronunciation */}
+        <div style={{...styles.card, background: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)', borderTopColor: '#0ea5e9', marginBottom: '48px'}}>
+          <h3 style={styles.cardTitle}>🔊 Como Pronunciar</h3>
+          <p style={{...styles.cardText, fontSize: '18px', fontWeight: '600', color: '#0369a1', marginBottom: '12px'}}>
+            THEE-min
+          </p>
+          <p style={styles.cardText}>
+            <span style={{fontWeight: '600'}}>Dividido em sílabas:</span>
+          </p>
+          <ul style={{margin: '12px 0 12px 0', paddingLeft: '20px', color: '#475569'}}>
+            <li style={{marginBottom: '8px'}}>
+              <span style={{fontWeight: '600'}}>THEE</span> - rima com "três" em português
+            </li>
+            <li style={{marginBottom: '8px'}}>
+              <span style={{fontWeight: '600'}}>min</span> - como em "minuto"
+            </li>
+          </ul>
+          <p style={{...styles.cardText, marginTop: '12px'}}>
+            <span style={{fontWeight: '600'}}>Acento tônico:</span> na primeira sílaba <span style={{fontWeight: '600'}}>THEE</span>-min
+          </p>
+        </div>
+
         {/* Why Stars Matter */}
         <div style={styles.contentGrid}>
           <div style={styles.card}>
