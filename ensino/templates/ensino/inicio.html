@@ -1,0 +1,11 @@
+{% extends "ensino/base.html" %}
+
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+  <div class="cartao">
+    <h1>Olá, {{ user.first_name|default:user.username }}!</h1>
+    <p>Bem-vindo à plataforma. Comece pelo diagnóstico para descobrir em quais habilidades você pode se fortalecer.</p>
+    <p><a class="botao" href="{% url 'diagnostico' %}">Fazer o diagnóstico</a></p>
+  </div>
+{% endblock %}

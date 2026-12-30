@@ -1,0 +1,308 @@
+/* ===== ADMIN CUSTOMIZADO - SOBRESCREVE TUDO ===== */
+
+:root {
+  --azul: #1e3a5f !important;
+  --azul-escuro: #163052 !important;
+  --azul-claro: #e8eef6 !important;
+  --fundo: #f4f6f9 !important;
+  --texto: #1f2937 !important;
+  --texto-suave: #5b6472 !important;
+  --borda: #d9dee6 !important;
+  --sucesso: #166534 !important;
+  --aviso: #8a5a00 !important;
+  --erro: #9f1239 !important;
+}
+
+/* Base */
+body {
+  background: #f4f6f9 !important;
+  color: #1f2937 !important;
+}
+
+html {
+  background: #f4f6f9 !important;
+}
+
+/* Cabeçalho */
+#header {
+  background: linear-gradient(135deg, #1e3a5f 0%, #163052 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.12) !important;
+}
+
+#site-name a,
+#branding h1 {
+  color: #fff !important;
+}
+
+#user-tools,
+#user-tools a {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+#user-tools a:hover {
+  color: #fff !important;
+}
+
+/* Sidebar */
+#nav-sidebar {
+  background: #fff !important;
+  color: #1f2937 !important;
+}
+
+#nav-sidebar h2 {
+  background: #e8eef6 !important;
+  color: #1e3a5f !important;
+}
+
+#nav-sidebar a {
+  color: #1e3a5f !important;
+}
+
+/* Conteúdo principal */
+#content {
+  background: #f4f6f9 !important;
+  color: #1f2937 !important;
+}
+
+#content-main {
+  background: #fff !important;
+  border: 1px solid #d9dee6 !important;
+}
+
+/* Módulos/Cards */
+.module {
+  background: #fff !important;
+  color: #1f2937 !important;
+  border: 1px solid #d9dee6 !important;
+  border-radius: 10px !important;
+}
+
+.module h2,
+.module h3,
+.module caption {
+  background: linear-gradient(90deg, #e8eef6 0%, #f0f3f8 100%) !important;
+  color: #1e3a5f !important;
+  border-color: #d9dee6 !important;
+}
+
+.module h2 a,
+.module h2 a:link,
+.module h3 a,
+.module h3 a:link {
+  color: #1e3a5f !important;
+}
+
+.module h2 a:hover,
+.module h3 a:hover {
+  color: #163052 !important;
+}
+
+.module p,
+.module ul,
+.module ol,
+.module dl {
+  color: #1f2937 !important;
+}
+
+/* Dashboard */
+.dashboard {
+  background: #f4f6f9 !important;
+}
+
+.dashboard .module {
+  background: #fff !important;
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+  background: #e8eef6 !important;
+  color: #1e3a5f !important;
+  border-color: #d9dee6 !important;
+}
+
+div.breadcrumbs a {
+  color: #1e3a5f !important;
+}
+
+/* Formulários */
+fieldset {
+  background: #fff !important;
+  border-color: #d9dee6 !important;
+}
+
+legend {
+  color: #1f2937 !important;
+}
+
+label,
+.form-row label {
+  color: #1f2937 !important;
+}
+
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=url],
+input[type=number],
+input[type=date],
+input[type=time],
+textarea,
+select {
+  background: #fff !important;
+  color: #1f2937 !important;
+  border: 1px solid #d9dee6 !important;
+  border-radius: 6px !important;
+}
+
+input[type=text]:focus,
+input[type=password]:focus,
+textarea:focus,
+select:focus {
+  border-color: #1e3a5f !important;
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1) !important;
+}
+
+/* Tabelas */
+#result_list {
+  border-color: #d9dee6 !important;
+}
+
+#result_list thead {
+  background: #f8f9fa !important;
+}
+
+#result_list thead th {
+  background: #f8f9fa !important;
+  color: #1e3a5f !important;
+  border-color: #d9dee6 !important;
+}
+
+#result_list tbody tr {
+  border-color: #d9dee6 !important;
+}
+
+#result_list tbody td {
+  color: #1f2937 !important;
+  border-color: #d9dee6 !important;
+}
+
+#result_list tbody tr:hover {
+  background: rgba(30, 58, 95, 0.02) !important;
+}
+
+tr.selected td {
+  background: #e8eef6 !important;
+}
+
+/* Botões */
+input[type=submit],
+input[type=button],
+.button,
+a.button {
+  background: #1e3a5f !important;
+  color: #fff !important;
+  border-color: #1e3a5f !important;
+  border-radius: 6px !important;
+}
+
+input[type=submit]:hover,
+input[type=button]:hover,
+.button:hover,
+a.button:hover {
+  background: #163052 !important;
+  border-color: #163052 !important;
+}
+
+a.deletelink,
+.deletelink {
+  color: #9f1239 !important;
+  border-color: #9f1239 !important;
+}
+
+a.deletelink:hover {
+  background: #9f1239 !important;
+  color: #fff !important;
+}
+
+/* Filtros */
+#changelist-filter {
+  background: #fafbfc !important;
+  border-color: #d9dee6 !important;
+}
+
+#changelist-filter h2 {
+  background: #e8eef6 !important;
+  color: #1e3a5f !important;
+}
+
+#changelist-filter a {
+  color: #1e3a5f !important;
+}
+
+#changelist-filter li.selected {
+  border-left-color: #1e3a5f !important;
+  background: rgba(30, 58, 95, 0.05) !important;
+}
+
+/* Links */
+a,
+a:link,
+a:visited {
+  color: #1e3a5f !important;
+}
+
+a:hover,
+a:active {
+  color: #163052 !important;
+}
+
+/* Mensagens */
+.messagelist li {
+  border-radius: 6px !important;
+  margin: 0.75rem 0 !important;
+  padding: 0.9rem 1.1rem !important;
+}
+
+.messagelist li.success {
+  background: rgba(230, 245, 236, 0.5) !important;
+  color: #166534 !important;
+  border-color: #166534 !important;
+}
+
+.messagelist li.warning {
+  background: rgba(255, 247, 230, 0.5) !important;
+  color: #8a5a00 !important;
+  border-color: #d1a000 !important;
+}
+
+.messagelist li.error {
+  background: rgba(253, 236, 239, 0.5) !important;
+  color: #9f1239 !important;
+  border-color: #9f1239 !important;
+}
+
+/* Erros */
+.errornote,
+.errorlist {
+  background: rgba(253, 236, 239, 0.5) !important;
+  color: #9f1239 !important;
+  border-color: #9f1239 !important;
+  border-radius: 6px !important;
+}
+
+/* Help text */
+.help,
+p.help {
+  color: #5b6472 !important;
+}
+
+.quiet {
+  color: #5b6472 !important;
+}
+
+/* Seleção */
+::selection {
+  background: #e8eef6 !important;
+  color: #1e3a5f !important;
+}

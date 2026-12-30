@@ -1,0 +1,45 @@
+{% extends "ensino/base.html" %}
+
+{% block titulo %}Resultado{% endblock %}
+
+{% block conteudo %}
+  <div class="cartao">
+    <h1>Seu resultado</h1>
+
+    {% if sem_respostas %}
+      <p>Você ainda não respondeu o diagnóstico.</p>
+      <p><a class="botao" href="{% url 'diagnostico' %}">Fazer o diagnóstico</a></p>
+    {% else %}
+      <p class="resumo">Você acertou <strong>{{ acertos }}</strong> de <strong>{{ total }}</strong> questões.</p>
+    {% endif %}
+  </div>
+
+  {% if not sem_respostas %}
+    {% if not blocos %}
+      <div class="alerta alerta-sucesso">Parabéns! Você não errou nenhuma questão, então não há reforços para indicar.</div>
+    {% else %}
+      <p class="suave">Veja abaixo as habilidades em que você errou e os materiais de reforço.</p>
+
+      {% for bloco in blocos %}
+        <div class="cartao">
+          <h2>{{ bloco.habilidade.codigo }}</h2>
+          <p>{{ bloco.habilidade.descricao }}</p>
+          <p class="suave">Questões erradas: {{ bloco.erradas|length }}</p>
+
+          <h3>Reforço</h3>
+          {% if bloco.reforcos %}
+            <ul class="reforco-lista">
+              {% for reforco in bloco.reforcos %}
+                <li><a href="{{ reforco.link }}" target="_blank" rel="noopener">{{ reforco.titulo }}</a></li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="suave">Ainda não há material de reforço para esta habilidade.</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endif %}
+
+  <p><a href="{% url 'inicio' %}">Voltar ao início</a></p>
+{% endblock %}

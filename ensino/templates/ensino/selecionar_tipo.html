@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plataforma de aprendizagem</title>
+  <style>
+    :root {
+      --azul: #1e3a5f;
+      --azul-claro: #e8eef6;
+      --fundo: #f4f6f9;
+      --texto: #1f2937;
+      --texto-suave: #5b6472;
+      --cartao: #ffffff;
+      --borda: #d9dee6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--fundo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.25rem;
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .logo h1 {
+      margin: 0;
+      color: var(--azul);
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .logo p {
+      margin: 0.5rem 0 0;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+    .opcoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .opcao {
+      background: var(--cartao);
+      border: 2px solid var(--borda);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .opcao:hover {
+      border-color: var(--azul);
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.15);
+      transform: translateY(-2px);
+    }
+    .opcao-icone {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .opcao-titulo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--azul);
+      margin: 0 0 0.5rem;
+    }
+    .opcao-desc {
+      color: var(--texto-suave);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      .opcoes {
+        grid-template-columns: 1fr;
+      }
+      .logo h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <h1>Plataforma de aprendizagem</h1>
+      <p>Escolha seu tipo de acesso</p>
+    </div>
+
+    <div class="opcoes">
+      <a href="{% url 'entrar' %}" class="opcao">
+        <span class="opcao-icone">👨‍🎓</span>
+        <h2 class="opcao-titulo">Aluno</h2>
+        <p class="opcao-desc">Responder questões e acompanhar seu progresso</p>
+      </a>
+
+      <a href="/admin/" class="opcao">
+        <span class="opcao-icone">👨‍🏫</span>
+        <h2 class="opcao-titulo">Professor</h2>
+        <p class="opcao-desc">Gerenciar turmas e acompanhar alunos</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

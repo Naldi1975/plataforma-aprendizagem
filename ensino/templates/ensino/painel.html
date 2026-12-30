@@ -1,0 +1,34 @@
+{% extends "ensino/base.html" %}
+
+{% block titulo %}Painel do professor{% endblock %}
+
+{% block conteudo %}
+<div class="cartao">
+  <h1>Suas turmas</h1>
+
+  {% if turmas %}
+    <div style="margin-top: 1.5rem;">
+      {% for turma in turmas %}
+        <div class="cartao" style="margin-bottom: 1rem; border-left: 4px solid var(--azul);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h2 style="margin: 0 0 0.25rem 0; font-size: 1.25rem;">{{ turma.nome }}</h2>
+              <p style="margin: 0; color: var(--texto-suave); font-size: 0.95rem;">
+                {{ turma.escola }} · Ano letivo {{ turma.ano_letivo }}
+              </p>
+              <p style="margin: 0.5rem 0 0 0; color: var(--texto-suave); font-size: 0.9rem;">
+                {{ turma.alunos.count }} aluno{{ turma.alunos.count|pluralize }}
+              </p>
+            </div>
+            <a href="{% url 'detalhe_turma' turma.id %}" class="botao">Ver detalhes</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alerta" style="margin-top: 1.5rem;">
+      <p>Você não leciona nenhuma turma ainda.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

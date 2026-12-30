@@ -1,0 +1,46 @@
+{% extends "ensino/base.html" %}
+
+{% block titulo %}Diagnóstico{% endblock %}
+
+{% block conteudo %}
+  <div class="cartao">
+    <h1>Diagnóstico</h1>
+    <p class="suave">Escolha uma alternativa em cada questão e envie ao final.</p>
+  </div>
+
+  {% if not blocos %}
+    <div class="cartao">
+      <p>Ainda não há questões cadastradas.</p>
+    </div>
+  {% else %}
+    <form method="post" action="{% url 'diagnostico' %}">
+      {% csrf_token %}
+
+      {% for bloco in blocos %}
+        <div class="questao {% if bloco.questao.id in faltando %}com-erro{% endif %}">
+          <p>
+            <span class="etiqueta">Questão {{ forloop.counter }}</span>
+            <span class="suave">Habilidade {{ bloco.questao.habilidade.codigo }}</span>
+          </p>
+          <p><strong>{{ bloco.questao.enunciado }}</strong></p>
+
+          {% if bloco.questao.id in faltando %}
+            <p class="erro">Escolha uma alternativa.</p>
+          {% endif %}
+
+          {% for letra, texto, marcada in bloco.alternativas %}
+            <label class="alternativa">
+              <input type="radio" name="questao_{{ bloco.questao.id }}" value="{{ letra }}"
+                     {% if marcada %}checked{% endif %}>
+              <span><strong>{{ letra }})</strong> {{ texto }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <div class="cartao">
+        <button type="submit" class="botao">Enviar respostas</button>
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}

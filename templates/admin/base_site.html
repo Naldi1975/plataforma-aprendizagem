@@ -1,0 +1,509 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% comment %}
+  Personalização visual do painel admin do Django.
+  Este arquivo substitui o base_site.html original, sem alterar o Django.
+{% endcomment %}
+
+{% block title %}{% if title %}{{ title }} | {% endif %}{{ site_title|default:_('Administração') }}{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('Plataforma de aprendizagem') }}</a></h1>
+{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/custom_admin.css' %}">
+<style>
+  :root {
+    --azul: #1e3a5f;
+    --azul-escuro: #163052;
+    --azul-claro: #e8eef6;
+    --fundo: #f4f6f9;
+    --texto: #1f2937;
+    --texto-suave: #5b6472;
+    --borda: #d9dee6;
+    --sucesso: #166534;
+    --aviso: #8a5a00;
+    --erro: #9f1239;
+  }
+
+  /* ===== Tipografia e Base ===== */
+  body {
+    background: var(--fundo) !important;
+    color: var(--texto) !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+
+  * {
+    background-color: inherit !important;
+  }
+
+  /* ===== Cabeçalho ===== */
+  #header {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-escuro) 100%);
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.12);
+    border-bottom: 1px solid rgba(30, 58, 95, 0.1);
+    padding: 1rem 1.5rem;
+  }
+
+  #branding h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  #site-name a {
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  #site-name a:hover {
+    opacity: 0.9;
+  }
+
+  #user-tools {
+    font-size: 0.9rem;
+  }
+
+  #user-tools a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  #user-tools a:hover {
+    color: #fff;
+  }
+
+  /* ===== Breadcrumbs ===== */
+  div.breadcrumbs {
+    background: var(--azul-claro);
+    color: var(--azul);
+    border-bottom: 1px solid var(--borda);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0;
+  }
+
+  div.breadcrumbs a {
+    color: var(--azul);
+    text-decoration: none;
+  }
+
+  div.breadcrumbs a:hover {
+    text-decoration: underline;
+  }
+
+  /* ===== Módulos e Cards ===== */
+  #content-main,
+  .module,
+  #changelist .module,
+  .dashboard .module {
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(30, 58, 95, 0.08);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .module h2,
+  .module caption,
+  .inline-group h2 {
+    background: linear-gradient(90deg, var(--azul-claro) 0%, #f0f3f8 100%);
+    color: var(--azul);
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--borda);
+    padding: 0.9rem 1.1rem;
+    margin: 0;
+    letter-spacing: -0.3px;
+  }
+
+  /* ===== Formulários ===== */
+  .form-row {
+    padding: 0.75rem 0;
+  }
+
+  label,
+  .form-row p label,
+  fieldset legend {
+    color: var(--texto);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  input[type=text],
+  input[type=password],
+  input[type=email],
+  input[type=url],
+  input[type=number],
+  input[type=date],
+  input[type=time],
+  textarea,
+  select {
+    background: #fff;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    font: inherit;
+    transition: all 0.2s;
+  }
+
+  input[type=text]:focus,
+  input[type=password]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--azul);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  /* ===== Botões ===== */
+  input[type=submit],
+  input[type=button],
+  .button,
+  .submit-row a {
+    padding: 0.65rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  input[type=submit].default,
+  .button.default,
+  .submit-row input[type=submit] {
+    background: var(--azul);
+    color: #fff;
+    border: 1px solid var(--azul);
+  }
+
+  input[type=submit].default:hover,
+  .button.default:hover,
+  .submit-row input[type=submit]:hover {
+    background: var(--azul-escuro);
+    border-color: var(--azul-escuro);
+    box-shadow: 0 2px 6px rgba(30, 58, 95, 0.2);
+  }
+
+  .submit-row a.deletelink {
+    background: #fff;
+    color: var(--erro);
+    border: 1px solid var(--erro);
+  }
+
+  .submit-row a.deletelink:hover {
+    background: var(--erro);
+    color: #fff;
+  }
+
+  /* ===== Tabelas ===== */
+  #result_list {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  #result_list thead {
+    background: #f8f9fa;
+    border-bottom: 2px solid var(--borda);
+  }
+
+  #result_list thead th {
+    color: var(--azul);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.9rem 1rem;
+    text-align: left;
+    letter-spacing: -0.3px;
+  }
+
+  #result_list tbody tr {
+    border-bottom: 1px solid var(--borda);
+    transition: background 0.1s;
+  }
+
+  #result_list tbody tr:hover {
+    background: rgba(30, 58, 95, 0.02);
+  }
+
+  #result_list tbody td {
+    color: var(--texto);
+    padding: 0.9rem 1rem;
+  }
+
+  tr.selected,
+  #result_list tbody tr.selected td {
+    background: var(--azul-claro);
+  }
+
+  /* ===== Filtros ===== */
+  #changelist-filter {
+    border-left: 1px solid var(--borda);
+    background: #fafbfc;
+  }
+
+  #changelist-filter h2 {
+    background: var(--azul-claro);
+    color: var(--azul);
+    border-bottom: 1px solid var(--borda);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  #changelist-filter ul li a {
+    color: var(--azul);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  #changelist-filter ul li a:hover {
+    color: var(--azul-escuro);
+  }
+
+  #changelist-filter li.selected {
+    border-left: 4px solid var(--azul);
+    background: rgba(30, 58, 95, 0.05);
+  }
+
+  #changelist-filter li.selected a {
+    color: var(--azul-escuro);
+    font-weight: 600;
+  }
+
+  /* ===== Ferramentas de Objeto ===== */
+  .object-tools {
+    padding: 1rem 1.1rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .object-tools a,
+  .object-tools a:link {
+    background: var(--azul);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    margin-right: 0.5rem;
+  }
+
+  .object-tools a:hover {
+    background: var(--azul-escuro);
+    box-shadow: 0 2px 6px rgba(30, 58, 95, 0.2);
+  }
+
+  /* ===== Mensagens ===== */
+  .messagelist {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+  }
+
+  .messagelist li {
+    padding: 0.9rem 1.1rem;
+    border-radius: 6px;
+    border-left: 4px solid;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+  }
+
+  .messagelist li.success {
+    background: rgba(230, 245, 236, 0.5);
+    color: var(--sucesso);
+    border-left-color: var(--sucesso);
+  }
+
+  .messagelist li.warning {
+    background: rgba(255, 247, 230, 0.5);
+    color: var(--aviso);
+    border-left-color: var(--aviso);
+  }
+
+  .messagelist li.error {
+    background: rgba(253, 236, 239, 0.5);
+    color: var(--erro);
+    border-left-color: var(--erro);
+  }
+
+  /* ===== Erros ===== */
+  .errornote,
+  .errorlist {
+    background: rgba(253, 236, 239, 0.5);
+    color: var(--erro);
+    border: 1px solid var(--erro);
+    border-radius: 6px;
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+  }
+
+  .errorlist li {
+    margin: 0.5rem 0;
+  }
+
+  /* ===== Links Gerais ===== */
+  a {
+    color: var(--azul);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  a:hover {
+    color: var(--azul-escuro);
+  }
+
+  /* ===== Seleção ===== */
+  ::selection {
+    background: var(--azul-claro);
+    color: var(--azul);
+  }
+
+  /* ===== Dashboard ===== */
+  .dashboard .module {
+    min-height: 150px;
+  }
+
+  .dashboard .module h2 {
+    padding: 1rem 1.1rem;
+  }
+
+  /* ===== Inline Groups ===== */
+  .inline-group {
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .inline-group h2 {
+    background: linear-gradient(90deg, var(--azul-claro) 0%, #f0f3f8 100%);
+    border-bottom: 2px solid var(--borda);
+  }
+
+  /* ===== Sobrescrita agressiva de estilos do Django ===== */
+  #nav-sidebar {
+    background: #fff !important;
+    color: var(--texto) !important;
+  }
+
+  #nav-sidebar h2 {
+    background: var(--azul-claro) !important;
+    color: var(--azul) !important;
+    border-left: 4px solid var(--azul) !important;
+  }
+
+  #nav-sidebar h2 a {
+    color: var(--azul) !important;
+  }
+
+  #nav-sidebar li a {
+    color: var(--azul) !important;
+  }
+
+  .dashboard {
+    background: var(--fundo) !important;
+    color: var(--texto) !important;
+  }
+
+  .dashboard h1,
+  .dashboard h2 {
+    color: var(--azul) !important;
+  }
+
+  #content {
+    background: var(--fundo) !important;
+    color: var(--texto) !important;
+  }
+
+  /* Sobrescrever cores específicas do admin */
+  .quiet,
+  .quiet a {
+    color: var(--texto-suave) !important;
+  }
+
+  .small {
+    color: var(--texto-suave) !important;
+  }
+
+  /* Links em qualquer contexto */
+  a:link, a:visited {
+    color: var(--azul) !important;
+  }
+
+  a:hover, a:active {
+    color: var(--azul-escuro) !important;
+  }
+
+  /* Elementos dentro de módulos */
+  .module h2 a,
+  .module h2 a:link {
+    color: var(--azul) !important;
+  }
+
+  .module h2 a:hover {
+    color: var(--azul-escuro) !important;
+  }
+
+  /* Capítulos dentro de formulários */
+  fieldset {
+    border: 1px solid var(--borda) !important;
+    background: #fff !important;
+  }
+
+  /* Help text */
+  .help,
+  p.help {
+    color: var(--texto-suave) !important;
+  }
+
+  /* Readonly */
+  .readonly {
+    color: var(--texto) !important;
+  }
+
+  /* Related widget wrapper */
+  .related-widget-wrapper {
+    color: var(--texto) !important;
+  }
+
+  .related-widget-wrapper a {
+    color: var(--azul) !important;
+  }
+
+  /* Stacked inline */
+  .inline-related {
+    background: #fff !important;
+    border: 1px solid var(--borda) !important;
+  }
+
+  .inline-related h3 {
+    background: var(--azul-claro) !important;
+    color: var(--azul) !important;
+    border-bottom: 2px solid var(--borda) !important;
+  }
+
+  .inline-related fieldset {
+    background: #fff !important;
+  }
+</style>
+{% endblock %}

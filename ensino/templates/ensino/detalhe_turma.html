@@ -1,0 +1,99 @@
+{% extends "ensino/base.html" %}
+
+{% block titulo %}{{ turma.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="cartao">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+      <h1 style="margin: 0 0 0.5rem 0;">{{ turma.nome }}</h1>
+      <p style="margin: 0; color: var(--texto-suave);">
+        {{ turma.escola }} · Ano letivo {{ turma.ano_letivo }}
+      </p>
+    </div>
+    <a href="{% url 'painel' %}" class="botao botao-secundario">Voltar</a>
+  </div>
+
+  <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Desempenho dos alunos</h2>
+
+  {% if alunos_info %}
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+        <thead>
+          <tr style="background-color: var(--azul-claro); border-bottom: 2px solid var(--borda);">
+            <th style="padding: 0.75rem; text-align: left; font-weight: 600;">Aluno</th>
+            <th style="padding: 0.75rem; text-align: center; font-weight: 600;">Respondeu</th>
+            <th style="padding: 0.75rem; text-align: center; font-weight: 600;">Desempenho</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for info in alunos_info %}
+            <tr style="border-bottom: 1px solid var(--borda);">
+              <td style="padding: 0.75rem;">{{ info.aluno.get_full_name|default:info.aluno.username }}</td>
+              <td style="padding: 0.75rem; text-align: center;">
+                {% if info.respondeu %}
+                  <span style="display: inline-block; background-color: var(--sucesso-fundo); color: var(--sucesso); padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.85rem; font-weight: 500;">Sim</span>
+                {% else %}
+                  <span style="display: inline-block; background-color: var(--erro-fundo); color: var(--erro); padding: 0.25rem 0.75rem; border-radius: 0.25rem; font-size: 0.85rem; font-weight: 500;">Não</span>
+                {% endif %}
+              </td>
+              <td style="padding: 0.75rem; text-align: center;">
+                {% if info.respondeu %}
+                  {{ info.acertos }} de {{ info.total }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alerta">
+      <p>Nenhum aluno nesta turma.</p>
+    </div>
+  {% endif %}
+
+  <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Desempenho por habilidade BNCC</h2>
+
+  {% if habilidades_info %}
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+        <thead>
+          <tr style="background-color: var(--azul-claro); border-bottom: 2px solid var(--borda);">
+            <th style="padding: 0.75rem; text-align: left; font-weight: 600;">Habilidade</th>
+            <th style="padding: 0.75rem; text-align: center; font-weight: 600;">Acertos</th>
+            <th style="padding: 0.75rem; text-align: center; font-weight: 600;">Taxa</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for info in habilidades_info %}
+            {% if info.total > 0 %}
+              {% widthratio info.acertos info.total 100 as taxa %}
+              <tr style="border-bottom: 1px solid var(--borda);">
+                <td style="padding: 0.75rem;">
+                  <strong>{{ info.habilidade.codigo }}</strong>
+                </td>
+                <td style="padding: 0.75rem; text-align: center;">
+                  {{ info.acertos }} de {{ info.total }}
+                </td>
+                <td style="padding: 0.75rem; text-align: center;">
+                  <div style="background-color: var(--fundo); border-radius: 0.25rem; overflow: hidden; height: 1.5rem; display: flex; align-items: center; justify-content: center; position: relative;">
+                    <div style="position: absolute; left: 0; top: 0; height: 100%; background-color: var(--sucesso); width: {{ taxa }}%; opacity: 0.3;"></div>
+                    <span style="position: relative; font-weight: 600; font-size: 0.9rem;">{{ taxa }}%</span>
+                  </div>
+                </td>
+              </tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alerta">
+      <p>Nenhuma habilidade cadastrada.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
