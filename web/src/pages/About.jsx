@@ -218,23 +218,20 @@ export default function About() {
         {/* Pronunciation */}
         <div style={{...styles.card, background: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)', borderTopColor: '#0ea5e9', marginBottom: '48px'}}>
           <h3 style={styles.cardTitle}>🔊 Como Pronunciar</h3>
-          <p style={{...styles.cardText, fontSize: '18px', fontWeight: '600', color: '#0369a1', marginBottom: '12px'}}>
-            THEE-min
+          <p style={{...styles.cardText, marginBottom: '16px'}}>
+            O nome Theemin se pronuncia aproximadamente <span style={{fontWeight: '600', color: '#0369a1', fontSize: '18px'}}>THÍ-men</span> em inglês.
           </p>
-          <p style={styles.cardText}>
-            <span style={{fontWeight: '600'}}>Dividido em sílabas:</span>
+          <p style={{...styles.cardText, marginBottom: '16px'}}>
+            Em português, você pode falar <span style={{fontWeight: '600', color: '#0369a1', fontSize: '18px'}}>TÍ-min</span>, com a força na primeira sílaba.
           </p>
-          <ul style={{margin: '12px 0 12px 0', paddingLeft: '20px', color: '#475569'}}>
-            <li style={{marginBottom: '8px'}}>
-              <span style={{fontWeight: '600'}}>THEE</span> - rima com "três" em português
+          <ul style={{margin: '16px 0', paddingLeft: '20px', color: '#475569'}}>
+            <li style={{marginBottom: '12px'}}>
+              <span style={{fontWeight: '600'}}>Thee</span> → "tí", com som de i longo
             </li>
             <li style={{marginBottom: '8px'}}>
-              <span style={{fontWeight: '600'}}>min</span> - como em "minuto"
+              <span style={{fontWeight: '600'}}>min</span> → "men", de forma suave
             </li>
           </ul>
-          <p style={{...styles.cardText, marginTop: '12px'}}>
-            <span style={{fontWeight: '600'}}>Acento tônico:</span> na primeira sílaba <span style={{fontWeight: '600'}}>THEE</span>-min
-          </p>
         </div>
 
         {/* Why Stars Matter */}
