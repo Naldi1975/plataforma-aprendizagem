@@ -311,7 +311,7 @@ export default function About() {
             Theemin - Onde cada aluno é uma estrela
           </p>
           <p style={{ color: '#94a3b8', fontSize: '12px', margin: 0 }}>
-            Plataforma de aprendizado personalizado com IA | UTFPR PPGEN
+            Plataforma de aprendizado personalizado com IA
           </p>
         </div>
       </div>
